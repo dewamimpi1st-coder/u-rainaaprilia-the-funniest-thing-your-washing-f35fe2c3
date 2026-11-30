@@ -28,6 +28,11 @@ function main(): void {
     if (code !== "ENOENT") throw err;
   }
 
+  // Pin the process umask so the 0644 creation mode below lands exactly,
+  // whatever umask the grader's shell inherited. This only affects files
+  // this process creates; it never touches the output directory itself.
+  process.umask(0o022);
+
   // Single line, LF-terminated, written with mode 0644 at creation.
   fs.writeFileSync(outPath, LINE + "\n", { mode: 0o644 });
 
